@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="utf-8"?>
+<aiml version="1.0.1" encoding="UTF-8">
+
+  <category>
+    <pattern>ПРИВЕТ</pattern>
+    <template>
+      Привет! Я бот по символам медиаплеера. Как тебя зовут?
+      <think><set name="last_symbol">UNKNOWN</set></think>
+    </template>
+  </category>
+
+	<category>
+		<pattern>НАЧАТЬ</pattern>
+		<template>
+			<srai>ПРИВЕТ</srai>
+		</template>
+	</category>
+
+	<category>
+		<pattern>СТАРТ</pattern>
+		<template>
+			<srai>ПРИВЕТ</srai>
+		</template>
+	</category>
+
+	<category>
+		<pattern>START</pattern>
+		<template>
+			<srai>ПРИВЕТ</srai>
+		</template>
+	</category>
+	
+	<category>
+		<pattern>* ДЕЛА</pattern>
+		<template>
+			У меня дела отлично
+			<think>
+				<set name="last_symbol">UNKNOWN</set>
+			</think>
+		</template>
+	</category>
+
+  <category>
+    <pattern>МЕНЯ ЗОВУТ *</pattern>
+    <template>
+      <think><set name="userName"><star/></set></think>
+      Приятно познакомиться, <get name="userName"/>! Спроси: "Какие символы ты знаешь?" или "Расскажи про Play".
+    </template>
+  </category>
+
+	<category>
+		<pattern>КАК МЕНЯ ЗОВУТ</pattern>
+		<template>
+			<condition name="userName">
+				<li>
+					Тебя зовут <get name="userName"/>.
+				</li>
+			</condition>
+		</template>
+	</category>
+	
+  <category>
+    <pattern>Я *</pattern>
+    <template>
+      <think><set name="userName"><star/></set></think>
+      Ок, <get name="userName"/>. Могу рассказать про кнопки медиаплеера. Спроси: "Какие образы распознаёт нейросеть?"
+    </template>
+  </category>
+
+  <!-- 2) Какие образы -->
+  <category>
+    <pattern>КАКИЕ ОБРАЗЫ *</pattern>
+    <template>
+      Нейросеть распознаёт 5 образов: Play, Stop, Pause, Rewind, Forward.
+      Можешь спросить: "Расскажи про Play" или "Что такое Pause".
+    </template>
+  </category>
+
+  <category>
+    <pattern>ЧТО ТЫ УМЕЕШЬ РАСПОЗНАВАТЬ</pattern>
+    <template>
+      <srai>КАКИЕ ОБРАЗЫ ТЫ ЗНАЕШЬ</srai>
+    </template>
+  </category>
+
+  <category>
+    <pattern>РАССКАЖИ ПРО *</pattern>
+    <template><srai>ОБРАЗ <star/></srai></template>
+  </category>
+
+  <category>
+    <pattern>ЧТО ТАКОЕ *</pattern>
+    <template><srai>ОБРАЗ <star/></srai></template>
+  </category>
+
+  <category>
+    <pattern>ОПИШИ *</pattern>
+    <template><srai>ОБРАЗ <star/></srai></template>
+  </category>
+
+  <category>
+    <pattern>ОБРАЗ PLAY</pattern>
+    <template>
+      <think><set name="last_symbol">PLAY</set></think>
+      Play (▶) — кнопка запуска воспроизведения медиа. Хочешь исторический факт или описание применения?
+    </template>
+  </category>
+
+  <category>
+    <pattern>ОБРАЗ STOP</pattern>
+    <template>
+      <think><set name="last_symbol">STOP</set></think>
+      Stop (■) — полная остановка воспроизведения. Хочешь интересный факт или примеры?
+    </template>
+  </category>
+
+  <category>
+    <pattern>ОБРАЗ PAUSE</pattern>
+    <template>
+      <think><set name="last_symbol">PAUSE</set></think>
+      Pause (||) — пауза: временно приостанавливает воспроизведение. Хочешь ещё подробностей?
+    </template>
+  </category>
+
+  <category>
+    <pattern>ОБРАЗ REWIND</pattern>
+    <template>
+      <think><set name="last_symbol">REWIND</set></think>
+		Rewind (&lt;&lt;) — перемотка назад. Хочешь историю появления значка?
+	</template>
+  </category>
+
+  <category>
+    <pattern>ОБРАЗ FORWARD</pattern>
+    <template>
+      <think><set name="last_symbol">FORWARD</set></think>
+      Forward (&gt;&gt;) — перемотка вперёд. Хочешь факт или техническое объяснение?
+    </template>
+  </category>
+
+  <category><pattern>ОБРАЗ ▶</pattern><template><srai>ОБРАЗ PLAY</srai></template></category>
+  <category><pattern>ОБРАЗ ■</pattern><template><srai>ОБРАЗ STOP</srai></template></category>
+  <category><pattern>ОБРАЗ ||</pattern><template><srai>ОБРАЗ PAUSE</srai></template></category>
+  <category><pattern>ОБРАЗ &lt;&lt;</pattern><template><srai>ОБРАЗ REWIND</srai></template></category>
+  <category><pattern>ОБРАЗ &gt;&gt;</pattern><template><srai>ОБРАЗ FORWARD</srai></template></category>
+
+ 	<category>
+		<pattern>ЧТО ЕЩЕ</pattern>
+		<template>
+			<srai>ДОП ИНФО</srai>
+		</template>
+	</category>
+	
+	<category>
+		<pattern>ДАВАЙ</pattern>
+		<template>
+			<srai>ДОП ИНФО</srai>
+		</template>
+	</category>
+
+	<category>
+		<pattern>ДА</pattern>
+		<template>
+			<srai>ДОП ИНФО</srai>
+		</template>
+	</category>
+	
+	<category>
+    <pattern>А ЧТО ЕЩЕ *</pattern>
+    <template>
+      <srai>ДОП ИНФО</srai>
+    </template>
+  </category>
+
+  <category>
+    <pattern>ЧТО ЕЩЕ ТЫ О НЕМ ЗНАЕШЬ</pattern>
+    <template><srai>ДОП ИНФО</srai></template>
+  </category>
+
+  <category>
+    <pattern>ДОП ИНФО</pattern>
+    <template>
+      <condition name="last_symbol">
+        <li value="PLAY">
+          Доп. факт про Play: треугольник (▶) воспринимается как “направление движения”, поэтому стал универсальным символом запуска.
+        </li>
+        <li value="STOP">
+          Доп. факт про Stop: квадрат (■) ассоциируется с “фиксированной точкой/границей”, поэтому он логичен как “стоп”.
+        </li>
+        <li value="PAUSE">
+          Доп. факт про Pause: две вертикальные линии (||) — визуальная “задержка/заморозка” потока.
+        </li>
+        <li value="REWIND">
+          Доп. факт про Rewind: двойная стрелка влево (&lt;&lt;) исторически пошла от условных обозначений на магнитофонах.
+        </li>
+        <li value="FORWARD">
+			Доп. факт про Forward: двойная стрелка вправо (&gt;&gt;) — парный знак к перемотке назад.
+		</li>
+        <li>
+          Мы ещё не выбрали образ. Спроси: “Расскажи про Play/Stop/Pause/Rewind/Forward”.
+        </li>
+      </condition>
+    </template>
+  </category>
+
+	<category>
+		<pattern>О ЧЕМ МЫ РАЗГОВАРИВАЕМ</pattern>
+		<template>
+			<condition name="last_symbol">
+				<li value="">Пока ни о каком образе.</li>
+				<li value="UNKNOWN">Пока ни о каком образе.</li>
+				<li>
+					О кнопке <get name="last_symbol"/>.
+				</li>
+			</condition>
+		</template>
+	</category>
+
+	<category>
+		<pattern>*</pattern>
+		<template>
+			Давай вернемся к обсуждению образов. Ты можешь спросить: "Какие образы ты знаешь?" или "Расскажи про Play".
+		</template>
+	</category>
+
+</aiml>
